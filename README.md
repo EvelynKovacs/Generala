@@ -5,8 +5,9 @@ Un agente de aprendizaje por refuerzo aprende a jugar a la Generala y una app
 web recomienda la jugada: los dados se cargan tocándolos o se tiran
 virtualmente, y la red entrenada corre en el navegador, sin servidor.
 
-**App:** `docs/index.html` (también publicada con GitHub Pages). Se puede abrir
-con doble clic en cualquier navegador, sin instalar nada.
+**App:** https://evelynkovacs.github.io/Generala/ (el mismo archivo está en
+`docs/index.html` y se puede abrir con doble clic en cualquier navegador, sin
+instalar nada).
 
 ## Estructura
 
