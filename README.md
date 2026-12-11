@@ -93,8 +93,7 @@ paralelo, exploración epsilon 1 -> 0,02 en el primer 30% del entrenamiento.
 
 ## App (etapa 4)
 
-Se descartó la cámara: los dados se cargan con un teclado de 6 caras o se tiran
-virtuales. La red entrenada en Python se exporta en base64 dentro del HTML y
+Los dados se cargan con un teclado de 6 caras o se tiran virtuales. La red entrenada en Python se exporta en base64 dentro del HTML y
 corre en el navegador (unas 93.000 operaciones por consulta, instantáneo en
 un celular). Verificaciones:
 
