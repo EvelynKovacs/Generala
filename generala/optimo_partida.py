@@ -59,7 +59,7 @@ def resolver(miope=False):
         (0..30 = máscara de dados a guardar, 32+c = anotar en c).
 
     miope=True ignora el futuro: cada turno maximiza solo los puntos del turno
-    (es lo que hace el agente del Día 2 aplicado a la partida).
+    (es lo que hace el agente de la etapa 2 aplicado a la partida).
     """
     V = np.zeros((N_MASCARAS, 2))
     POL = np.zeros((N_MASCARAS, 2, MAX_TIRADAS, N_DADOS), dtype=np.int8)

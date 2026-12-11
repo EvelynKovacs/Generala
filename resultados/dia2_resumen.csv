@@ -1,5 +1,0 @@
-escenario,categorias_libres,optimo,agente,reglas,aleatorio,agente_%_optimo,reglas_%_optimo,coincidencia_agente_%,coincidencia_reglas_%,episodios,segundos
-Inicio de partida,1 2 3 4 5 6 Escalera Full Poker Generala Doble Generala,23.234,23.186,19.871,10.44,99.8,85.5,96.4,57.2,2000000,45.6
-Solo numeros,1 2 3 4 5 6,14.725,14.701,12.669,8.754,99.8,86.0,92.1,67.0,2000000,48.0
-"Faltan Escalera, Full, 1 y 2",Escalera Full 1 2,13.465,13.383,11.938,3.714,99.4,88.7,85.8,54.2,2000000,46.1
-Solo Generala,Generala,2.301,2.292,2.301,0.039,99.6,100.0,97.6,100.0,6000000,142.3

@@ -1,7 +1,7 @@
-"""Día 3: entrena el agente DQN para la partida completa de Generala.
+"""Etapa 3: entrena el agente DQN para la partida completa de Generala.
 
-Uso:  python scripts/dia3_entrenar_dqn.py [--iteraciones 40000] [--semilla 0]
-Salida: resultados/dqn_pesos.npz, resultados/dia3_curva.csv
+Uso:  python scripts/entrenar_dqn.py [--iteraciones 40000] [--semilla 0]
+Salida: resultados/dqn_pesos.npz, resultados/partida_curva.csv
 
 Cada iteración: las 256 partidas en paralelo dan un paso (256 transiciones a
 la memoria) y la red hace `--actualizaciones` pasos de gradiente.
@@ -91,7 +91,7 @@ def main():
 
     ruta_curva = Path(args.salida).with_name(Path(args.salida).stem.replace("pesos", "curva") + ".csv")
     if "dqn_pesos" in Path(args.salida).name:
-        ruta_curva = SALIDA / "dia3_curva.csv"
+        ruta_curva = SALIDA / "partida_curva.csv"
     with open(ruta_curva, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["iteracion", "partidas", "epsilon", "lr", "perdida", "puntaje_entrenando", "puntaje_evaluacion"])

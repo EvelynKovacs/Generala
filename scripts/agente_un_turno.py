@@ -1,4 +1,4 @@
-"""Día 2: agente de Q-learning que aprende a jugar UN turno de Generala.
+"""Etapa 2: agente de Q-learning que aprende a jugar UN turno de Generala.
 
 Para cada escenario (conjunto de categorías libres):
   1. calcula la política óptima exacta (programación dinámica),
@@ -6,9 +6,9 @@ Para cada escenario (conjunto de categorías libres):
   3. compara puntaje esperado de: óptimo, agente, jugador por reglas, aleatorio,
   4. busca jugadas donde el agente y el jugador por reglas deciden distinto.
 
-Uso:  python scripts/dia2_agente_un_turno.py [--episodios 2000000]
-Salida en resultados/: dia2_resumen.csv, dia2_curvas.png, dia2_jugadas.csv,
-                       dia2_politicas.npz (tablas Q del agente, para la app)
+Uso:  python scripts/agente_un_turno.py [--episodios 2000000]
+Salida en resultados/: un_turno_resumen.csv, un_turno_curvas.png, un_turno_jugadas.csv,
+                       un_turno_politicas.npz (tablas Q del agente, para la app)
 """
 
 import argparse
@@ -152,7 +152,7 @@ def graficar_curvas(resultados, ruta):
     for ax in ejes[:, 0]:
         ax.set_ylabel("% del puntaje óptimo")
     ejes[0, 0].legend(frameon=False, fontsize=8, loc="lower right")
-    fig.suptitle("Día 2 · Aprendizaje del agente en un turno de Generala", fontsize=12)
+    fig.suptitle("Aprendizaje del agente en un turno de Generala", fontsize=12)
     fig.tight_layout()
     fig.savefig(ruta, dpi=150)
 
@@ -170,7 +170,7 @@ def main():
     # ------------------------------------------------------------- resumen
     print(f"\n{'escenario':30s}{'óptimo':>8s}{'agente':>8s}{'reglas':>8s}{'azar':>7s}"
           f"{'coinc.ag':>10s}{'coinc.reg':>10s}")
-    with open(SALIDA / "dia2_resumen.csv", "w", newline="") as f:
+    with open(SALIDA / "un_turno_resumen.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["escenario", "categorias_libres", "optimo", "agente", "reglas", "aleatorio",
                     "agente_%_optimo", "reglas_%_optimo",
@@ -189,7 +189,7 @@ def main():
     # ------------------------------------------------- jugadas distintas
     filas = [f for r in resultados for f in jugadas_distintas(r)]
     columnas = [k for k in filas[0] if not k.startswith("_")] if filas else []
-    with open(SALIDA / "dia2_jugadas.csv", "w", newline="") as f:
+    with open(SALIDA / "un_turno_jugadas.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=columnas, extrasaction="ignore")
         w.writeheader()
         w.writerows(filas)
@@ -200,8 +200,8 @@ def main():
               f"agente '{f['agente_hace']}' ({f['pts_esperados_agente']}), "
               f"frecuencia {f['frecuencia_%']}%")
 
-    graficar_curvas(resultados, SALIDA / "dia2_curvas.png")
-    np.savez_compressed(SALIDA / "dia2_politicas.npz",
+    graficar_curvas(resultados, SALIDA / "un_turno_curvas.png")
+    np.savez_compressed(SALIDA / "un_turno_politicas.npz",
                         **{f"Q_{i}": r["Q_agente"] for i, r in enumerate(resultados)},
                         nombres=np.array([r["nombre"] for r in resultados]))
     print(f"\nResultados guardados en {SALIDA}")

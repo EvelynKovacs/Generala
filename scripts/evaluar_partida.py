@@ -1,16 +1,16 @@
-"""Día 3: evalúa el agente DQN contra los demás jugadores en la partida completa.
+"""Etapa 3: evalúa el agente DQN contra los demás jugadores en la partida completa.
 
-Todos juegan las MISMAS 10.000 partidas (mismas semillas que el Día 1), así
+Todos juegan las MISMAS 10.000 partidas (mismas semillas que en la etapa 1), así
 las diferencias se deben a las decisiones y no a la suerte de los dados.
 
 Jugadores:
   Aleatorio  acciones legales al azar
-  Reglas     heurística humana (Día 1)
-  Miope      maximiza los puntos de cada turno, sin pensar en el resto (Día 2)
-  DQN        el agente entrenado (Día 3)
+  Reglas     heurística humana (etapa 1)
+  Miope      maximiza los puntos de cada turno, sin pensar en el resto (etapa 2)
+  DQN        el agente entrenado (etapa 3)
   Óptimo     solución exacta por programación dinámica (techo teórico)
 
-Uso:  python scripts/dia3_evaluar.py [--partidas 10000]
+Uso:  python scripts/evaluar_partida.py [--partidas 10000]
 """
 
 import argparse
@@ -105,7 +105,7 @@ def grafico_curva(ruta_csv, medias, ruta_png):
                    label=f"{nombre} ({medias[nombre]:.1f})")
     ax.set_xlabel("Partidas de entrenamiento (miles)")
     ax.set_ylabel("Puntaje promedio por partida")
-    ax.set_title("Día 3 · Aprendizaje del agente DQN en la partida completa")
+    ax.set_title("Aprendizaje del agente DQN en la partida completa")
     ax.set_ylim(0, 175)
     ax.grid(axis="y", alpha=0.25)
     ax.spines[["top", "right"]].set_visible(False)
@@ -154,7 +154,7 @@ def main():
     pa.add_argument("--partidas", type=int, default=10_000)
     pa.add_argument("--partidas-analisis", type=int, default=2_000)
     pa.add_argument("--pesos", default=str(RES / "dqn_pesos.npz"))
-    pa.add_argument("--curva", default=str(RES / "dia3_curva.csv"))
+    pa.add_argument("--curva", default=str(RES / "partida_curva.csv"))
     pa.add_argument("--salida", default=str(RES))
     args = pa.parse_args()
     global OUT
@@ -181,14 +181,14 @@ def main():
 
     # comparación pareada DQN vs cada uno (mismas partidas)
     print()
-    with open(OUT / "dia3_resumen.csv", "w", newline="") as f:
+    with open(OUT / "partida_resumen.csv", "w", newline="") as f:
         w = csv.writer(f)
         cols = ["media", "ic", "desvio", "mediana", "p10", "p90", "maximo", "pct_optimo"]
         w.writerow(["jugador"] + cols)
         for n, r in resumen.items():
             w.writerow([n] + [round(float(r[c]), 2) for c in cols])
 
-    with open(OUT / "dia3_categorias.csv", "w", newline="") as f:
+    with open(OUT / "partida_categorias.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["categoria"] + [f"{n}_promedio" for n in planillas] + [f"{n}_%lograda" for n in planillas])
         for c, cat in enumerate(CATEGORIAS):
@@ -204,7 +204,7 @@ def main():
     stats, ejemplos = analizar_decisiones(jugadores[3], jugadores[2], qexacta, args.partidas_analisis)
     print("\nDecisiones del DQN comparadas con la óptima "
           f"({args.partidas_analisis} partidas):")
-    with open(OUT / "dia3_decisiones.csv", "w", newline="") as f:
+    with open(OUT / "partida_decisiones.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["tipo", "decisiones", "%_optimas", "perdida_media_pts"])
         for tipo, (n, ok, perd) in stats.items():
@@ -222,7 +222,7 @@ def main():
             elegidos.append({**e, "veces": claves[k]})
         if len(elegidos) == 12:
             break
-    with open(OUT / "dia3_jugadas_a_futuro.csv", "w", newline="") as f:
+    with open(OUT / "partida_jugadas_a_futuro.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(elegidos[0]) if elegidos else ["sin_datos"])
         w.writeheader()
         w.writerows(elegidos)
@@ -232,9 +232,9 @@ def main():
               f"     miope: {e['miope_hace']} ({e['pts_esperados_miope']})  ->  "
               f"DQN: {e['dqn_hace']} ({e['pts_esperados_dqn']})  [{e['veces']} veces]")
 
-    grafico_curva(args.curva, {n: r["media"] for n, r in resumen.items()}, OUT / "dia3_curva.png")
-    grafico_comparacion(resumen, OUT / "dia3_comparacion.png")
-    grafico_categorias(planillas, OUT / "dia3_categorias.png")
+    grafico_curva(args.curva, {n: r["media"] for n, r in resumen.items()}, OUT / "partida_curva.png")
+    grafico_comparacion(resumen, OUT / "partida_comparacion.png")
+    grafico_categorias(planillas, OUT / "partida_categorias.png")
     print(f"\nResultados en {OUT}")
 
 

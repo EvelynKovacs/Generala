@@ -1,5 +1,5 @@
 /* Modelo de la Generala para el navegador: reglas, entrada de la red y la red
-   DQN entrenada en Python (Día 3). Es una traducción 1 a 1 de
+   DQN entrenada en Python (etapa 3). Es una traducción 1 a 1 de
    generala/reglas.py y generala/dqn.py; tests/test_app.js verifica que da las
    mismas decisiones que Python.
 

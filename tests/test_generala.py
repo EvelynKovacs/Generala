@@ -97,7 +97,7 @@ class TestUnTurno(unittest.TestCase):
         self.assertAlmostEqual(valor, float(self.ut.PROB_INICIAL @ V[0]), places=9)
 
 
-class TestDia3(unittest.TestCase):
+class TestPartidaCompleta(unittest.TestCase):
     def test_gradiente_de_la_red(self):
         import numpy as np
         from generala.red import MLP
@@ -130,7 +130,7 @@ class TestDia3(unittest.TestCase):
             _, fin, t = env.paso((rng.random(legales.shape) * legales).argmax(1))
             tot += t.tolist()
             env.reiniciar_terminadas(fin)
-        self.assertAlmostEqual(np.mean(tot), 20.2, delta=1.5)   # Día 1: 20,2
+        self.assertAlmostEqual(np.mean(tot), 20.2, delta=1.5)   # etapa 1: 20,2
 
     def test_q_turno_coincide_con_tabla_optima(self):
         import numpy as np

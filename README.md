@@ -22,10 +22,10 @@ generala/
   red.py         red neuronal en NumPy: forward, backpropagation, Adam
   dqn.py         Double DQN, entorno vectorizado, memoria de repetición
 scripts/
-  simular_baselines.py      Día 1: estadísticas de los jugadores de referencia
-  dia2_agente_un_turno.py   Día 2: entrena y evalúa el agente de un turno
-  dia3_entrenar_dqn.py      Día 3: entrena el DQN (~22 min, 500.000 partidas)
-  dia3_evaluar.py           Día 3: compara los 5 jugadores en 10.000 partidas
+  simular_baselines.py      etapa 1: estadísticas de los jugadores de referencia
+  agente_un_turno.py        etapa 2: entrena y evalúa el agente de un turno
+  entrenar_dqn.py           etapa 3: entrena el DQN (~22 min, 500.000 partidas)
+  evaluar_partida.py        etapa 3: compara los 5 jugadores en 10.000 partidas
 tests/
   test_generala.py       pruebas de reglas y motor
 app/
@@ -43,9 +43,9 @@ resultados/              CSV y gráficos generados
 pip install -r requirements.txt
 python -m unittest discover tests
 python scripts/simular_baselines.py --partidas 10000
-python scripts/dia2_agente_un_turno.py        # ~3 min con 2 núcleos
-python scripts/dia3_entrenar_dqn.py --iteraciones 60000 --frac-exploracion 0.3 --evaluar-cada 2000
-python scripts/dia3_evaluar.py
+python scripts/agente_un_turno.py        # ~3 min con 2 núcleos
+python scripts/entrenar_dqn.py --iteraciones 60000 --frac-exploracion 0.3 --evaluar-cada 2000
+python scripts/evaluar_partida.py
 python scripts/construir_app.py               # arma app/generala.html con la red entrenada
 node tests/test_app.js                        # paridad Python vs JavaScript
 node tests/simular_app.js 3000                # partidas completas con la lógica de la app
@@ -57,16 +57,15 @@ node tests/simular_app.js 3000                # partidas completas con la lógic
   que se guardan (dados ordenados de menor a mayor). 31 no se permite.
 - `32..42`: anotar en la categoría `acción - 32`.
 
-## Avance
+## Etapas
 
-- [x] Día 1: simulador, reglas, jugadores de referencia, estadísticas
-- [x] Día 2: agente de un turno (Q-learning vs óptimo exacto)
-- [x] Día 3: agente de partida completa (DQN en NumPy) vs óptimo exacto
-- [x] Día 4-5: app web para celular, sin cámara: los dados se cargan tocándolos
-      o se tiran virtuales; la red corre en el navegador, sin servidor
-- [ ] Días 6-7: informe y presentación
+1. Simulador, reglas, jugadores de referencia y estadísticas.
+2. Agente de un turno: Q-learning contra la solución óptima exacta.
+3. Agente de partida completa: DQN programado en NumPy contra el óptimo exacto.
+4. App web: los dados se cargan tocándolos o se tiran virtualmente; la red
+   corre en el navegador, sin servidor.
 
-## Resultados del Día 2 (puntaje esperado en un turno)
+## Resultados de la etapa 2 (puntaje esperado en un turno)
 
 | Escenario | Óptimo | Agente | Reglas | Azar |
 |---|---|---|---|---|
@@ -76,15 +75,15 @@ node tests/simular_app.js 3000                # partidas completas con la lógic
 | Solo Generala | 2,30 | 2,29 | 2,30 | 0,04 |
 
 Valores exactos (no simulados), calculados sobre la distribución real de
-tiradas. Verificados contra 200.000 turnos simulados con el motor del Día 1.
+tiradas. Verificados contra 200.000 turnos simulados con el motor de la etapa 1.
 
-## Resultados del Día 3 (partida completa, mismas 10.000 partidas)
+## Resultados de la etapa 3 (partida completa, mismas 10.000 partidas)
 
 | Jugador | Puntaje promedio | % del óptimo |
 |---|---|---|
 | Aleatorio | 20,2 ± 0,2 | 12,7% |
 | Reglas | 139,3 ± 0,7 | 87,3% |
-| Miope (Día 2) | 150,5 ± 0,8 | 94,3% |
+| Miope (etapa 2) | 150,5 ± 0,8 | 94,3% |
 | **DQN** | **156,4 ± 0,7** | **98,0%** |
 | Óptimo exacto | 159,6 (calculado) | 100% |
 
@@ -92,7 +91,7 @@ Red: 63 entradas -> 256 -> 256 -> 43 acciones (ReLU), Double DQN, red
 objetivo con actualización suave (tau = 0,005), Huber, Adam, 256 partidas en
 paralelo, exploración epsilon 1 -> 0,02 en el primer 30% del entrenamiento.
 
-## App (Días 4-5)
+## App (etapa 4)
 
 Se descartó la cámara: los dados se cargan con un teclado de 6 caras o se tiran
 virtuales. La red entrenada en Python se exporta en base64 dentro del HTML y

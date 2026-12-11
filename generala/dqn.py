@@ -5,7 +5,7 @@ Componentes:
 - caracteristicas(): convierte un estado en el vector de entrada de la red.
 - AgenteDQN: Double DQN con red objetivo, memoria de repetición (replay),
   enmascarado de acciones ilegales y exploración epsilon-greedy.
-- JugadorDQN: adaptador para jugar con el motor del Día 1 (y en la app).
+- JugadorDQN: adaptador para jugar con el motor de la etapa 1 (y en la app).
 
 Acciones: las mismas que el motor (0..30 guardar dados, 32..42 anotar).
 Recompensa: puntos anotados / 50. Sin descuento (gamma = 1): el objetivo es
@@ -215,7 +215,7 @@ def evaluar(red, partidas, semilla, B=1000):
 
 
 class JugadorDQN:
-    """Usa la red entrenada para jugar con el motor del Día 1 (Partida)."""
+    """Usa la red entrenada para jugar con el motor de la etapa 1 (Partida)."""
 
     nombre = "DQN"
 
