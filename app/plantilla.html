@@ -220,10 +220,8 @@ function render() {
   }).join("");
   $("total").textContent = total();
   $("deshacer").disabled = !S.hist.length;
-  guardar();
 }
 
-function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(S)); } catch (e) {} }
 
 function anotar(c) {
   if (!completos() || S.planilla[c] !== null) return;
@@ -268,9 +266,8 @@ document.addEventListener("click", (e) => {
 });
 
 function arrancar(previo) {
-  let guardado = null;
-  try { guardado = JSON.parse(localStorage.getItem(CLAVE) || "null"); } catch (e) {}
-  const base = (previo && previo.planilla) ? previo : guardado;
+  try { localStorage.removeItem(CLAVE); } catch (e) {}
+  const base = (previo && previo.planilla) ? previo : null;
   S = base && Array.isArray(base.planilla) && base.planilla.length === 11 ? {...nuevoEstado(), ...base} : nuevoEstado();
   if (!base) S.dados = S.dados.map(rnd);
   render();
