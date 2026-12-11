@@ -1,0 +1,44 @@
+Valor exacto del juego óptimo: 159.62
+
+  Aleatorio   20.2 ± 0.2   ( 12.7% del óptimo)
+  Reglas     139.3 ± 0.7   ( 87.3% del óptimo)
+  Miope      150.5 ± 0.8   ( 94.3% del óptimo)
+  DQN        156.4 ± 0.7   ( 98.0% del óptimo)
+  Óptimo     159.2 ± 0.8   ( 99.7% del óptimo)
+
+categoría           Reglas      Miope        DQN     Óptimo
+1                      1.4        1.9        1.7        1.8
+2                      3.6        4.4        4.4        4.7
+3                      5.6        7.0        7.2        7.5
+4                      7.6        9.4       10.3       10.6
+5                      9.2       11.6       13.9       13.8
+6                     11.4       13.7       17.5       17.2
+Escalera              17.5       15.9       15.1       15.4
+Full                  30.1       30.1       29.6       29.7
+Poker                 37.4       38.0       37.3       37.6
+Generala              12.7       14.2       15.5       15.7
+Doble Generala         2.6        4.2        3.9        5.1
+
+Decisiones del DQN comparadas con la óptima (2000 partidas):
+  guardar    40870 decisiones,  80.7% óptimas, pérdida media 0.122 pts
+  anotar     22000 decisiones,  93.3% óptimas, pérdida media 0.048 pts
+
+Jugadas donde el DQN piensa a futuro y el miope no (7876 casos en total):
+  turno 4, tirada 2, dados 2 3 4 5 5 | libres: 1, 2, 6, Escalera, Full, Poker, Generala, Doble Generala
+     miope: guardar [5, 5] y tirar el resto (104.1)  ->  DQN: guardar [2, 3, 4, 5] y tirar el resto (106.7)  [94 veces]
+  turno 8, tirada 2, dados 2 3 4 4 5 | libres: 2, 4, Escalera, Doble Generala
+     miope: guardar [4, 4] y tirar el resto (31.7)  ->  DQN: guardar [2, 3, 4, 5] y tirar el resto (33.7)  [86 veces]
+  turno 3, tirada 3, dados 2 2 3 4 5 | libres: 1, 2, 3, 4, 5, 6, Escalera, Generala, Doble Generala
+     miope: anotar en 5 (79.4)  ->  DQN: anotar en 2 (86.6)  [71 veces]
+  turno 4, tirada 1, dados 2 3 4 4 5 | libres: 2, 3, 5, 6, Escalera, Poker, Generala, Doble Generala
+     miope: guardar [4, 4] y tirar el resto (101.5)  ->  DQN: guardar [2, 3, 4, 5] y tirar el resto (104.2)  [52 veces]
+  turno 5, tirada 1, dados 2 3 4 5 5 | libres: 1, 3, 6, Escalera, Poker, Generala, Doble Generala
+     miope: guardar [5, 5] y tirar el resto (81.5)  ->  DQN: guardar [2, 3, 4, 5] y tirar el resto (84.0)  [52 veces]
+  turno 8, tirada 1, dados 2 3 3 4 5 | libres: 6, Escalera, Full, Doble Generala
+     miope: guardar [3, 3] y tirar el resto (49.2)  ->  DQN: guardar [2, 3, 4, 5] y tirar el resto (52.4)  [48 veces]
+  turno 5, tirada 1, dados 2 2 3 4 5 | libres: 4, 5, 6, Escalera, Poker, Generala, Doble Generala
+     miope: guardar [2, 2] y tirar el resto (92.7)  ->  DQN: guardar [2, 3, 4, 5] y tirar el resto (95.5)  [44 veces]
+  turno 4, tirada 3, dados 1 1 1 5 6 | libres: 1, 3, 4, 5, 6, Escalera, Generala, Doble Generala
+     miope: anotar en 6 (68.1)  ->  DQN: anotar en 1 (78.2)  [40 veces]
+
+Resultados en /home/claude/generala-ia/resultados

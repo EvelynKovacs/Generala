@@ -1,0 +1,3 @@
+jugador,partidas,promedio,desvio,p10,mediana,p90,maximo
+Aleatorio,10000,20.2,12.1,8.0,18.0,34.0,113.0
+Reglas,10000,139.3,35.8,103.0,132.0,184.0,316.0

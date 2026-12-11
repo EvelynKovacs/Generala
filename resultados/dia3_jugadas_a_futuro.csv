@@ -1,0 +1,13 @@
+turno,tirada,dados,libres,miope_hace,dqn_hace,pts_esperados_miope,pts_esperados_dqn,ganancia,veces
+4,2,2 3 4 5 5,"1, 2, 6, Escalera, Full, Poker, Generala, Doble Generala","guardar [5, 5] y tirar el resto","guardar [2, 3, 4, 5] y tirar el resto",104.1,106.7,2.59,94
+8,2,2 3 4 4 5,"2, 4, Escalera, Doble Generala","guardar [4, 4] y tirar el resto","guardar [2, 3, 4, 5] y tirar el resto",31.7,33.7,2.09,86
+3,3,2 2 3 4 5,"1, 2, 3, 4, 5, 6, Escalera, Generala, Doble Generala",anotar en 5,anotar en 2,79.4,86.6,7.2,71
+4,1,2 3 4 4 5,"2, 3, 5, 6, Escalera, Poker, Generala, Doble Generala","guardar [4, 4] y tirar el resto","guardar [2, 3, 4, 5] y tirar el resto",101.5,104.2,2.74,52
+5,1,2 3 4 5 5,"1, 3, 6, Escalera, Poker, Generala, Doble Generala","guardar [5, 5] y tirar el resto","guardar [2, 3, 4, 5] y tirar el resto",81.5,84.0,2.56,52
+8,1,2 3 3 4 5,"6, Escalera, Full, Doble Generala","guardar [3, 3] y tirar el resto","guardar [2, 3, 4, 5] y tirar el resto",49.2,52.4,3.22,48
+5,1,2 2 3 4 5,"4, 5, 6, Escalera, Poker, Generala, Doble Generala","guardar [2, 2] y tirar el resto","guardar [2, 3, 4, 5] y tirar el resto",92.7,95.5,2.81,44
+4,3,1 1 1 5 6,"1, 3, 4, 5, 6, Escalera, Generala, Doble Generala",anotar en 6,anotar en 1,68.1,78.2,10.11,40
+3,3,1 1 1 2 4,"1, 2, 3, 4, 5, Escalera, Full, Generala, Doble Generala",anotar en 4,anotar en 1,89.3,95.7,6.39,36
+5,1,2 2 3 5 6,"1, 2, 5, 6, Poker, Generala, Doble Generala",guardar [6] y tirar el resto,"guardar [2, 2] y tirar el resto",82.2,84.4,2.15,35
+3,3,1 1 1 4 5,"1, 2, 3, 4, 5, 6, Escalera, Generala, Doble Generala",anotar en 5,anotar en 1,79.4,87.9,8.46,33
+8,1,1 2 3 3 6,"3, 6, Full, Generala",guardar [6] y tirar el resto,"guardar [3, 3] y tirar el resto",47.5,50.1,2.65,33

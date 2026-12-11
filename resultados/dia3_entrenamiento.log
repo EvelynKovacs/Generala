@@ -1,0 +1,32 @@
+it   2000 | partidas   18090 | eps 0.89 | pérdida 0.0038 | entrenando   24.1 | evaluación  114.9 (72.0% del óptimo) |   0.6 min
+it   4000 | partidas   35983 | eps 0.78 | pérdida 0.0024 | entrenando   30.9 | evaluación  131.1 (82.2% del óptimo) |   1.3 min
+it   6000 | partidas   53641 | eps 0.67 | pérdida 0.0044 | entrenando   39.6 | evaluación  134.2 (84.0% del óptimo) |   1.9 min
+it   8000 | partidas   71080 | eps 0.56 | pérdida 0.0048 | entrenando   49.9 | evaluación  136.9 (85.8% del óptimo) |   2.6 min
+it  10000 | partidas   88329 | eps 0.46 | pérdida 0.0029 | entrenando   62.4 | evaluación  140.5 (88.0% del óptimo) |   3.3 min
+it  12000 | partidas  105398 | eps 0.35 | pérdida 0.0028 | entrenando   76.8 | evaluación  141.2 (88.5% del óptimo) |   4.0 min
+it  14000 | partidas  122255 | eps 0.24 | pérdida 0.0061 | entrenando   93.2 | evaluación  139.8 (87.6% del óptimo) |   4.8 min
+it  16000 | partidas  138928 | eps 0.13 | pérdida 0.0045 | entrenando  111.3 | evaluación  144.8 (90.7% del óptimo) |   5.5 min
+it  18000 | partidas  155402 | eps 0.02 | pérdida 0.0067 | entrenando  131.2 | evaluación  143.9 (90.2% del óptimo) |   6.1 min
+it  20000 | partidas  171762 | eps 0.02 | pérdida 0.0060 | entrenando  141.8 | evaluación  146.1 (91.5% del óptimo) |   6.8 min
+it  22000 | partidas  188093 | eps 0.02 | pérdida 0.0068 | entrenando  143.0 | evaluación  144.8 (90.7% del óptimo) |   7.5 min
+it  24000 | partidas  204430 | eps 0.02 | pérdida 0.0046 | entrenando  143.9 | evaluación  144.1 (90.3% del óptimo) |   8.2 min
+it  26000 | partidas  220771 | eps 0.02 | pérdida 0.0058 | entrenando  145.3 | evaluación  147.9 (92.6% del óptimo) |   8.9 min
+it  28000 | partidas  237094 | eps 0.02 | pérdida 0.0066 | entrenando  145.4 | evaluación  150.2 (94.1% del óptimo) |   9.6 min
+it  30000 | partidas  253422 | eps 0.02 | pérdida 0.0060 | entrenando  145.9 | evaluación  153.8 (96.4% del óptimo) |  10.3 min
+it  32000 | partidas  269742 | eps 0.02 | pérdida 0.0058 | entrenando  147.0 | evaluación  152.1 (95.3% del óptimo) |  11.0 min
+it  34000 | partidas  286051 | eps 0.02 | pérdida 0.0047 | entrenando  146.7 | evaluación  153.9 (96.4% del óptimo) |  11.7 min
+it  36000 | partidas  302377 | eps 0.02 | pérdida 0.0067 | entrenando  147.7 | evaluación  147.9 (92.7% del óptimo) |  12.4 min
+it  38000 | partidas  318709 | eps 0.02 | pérdida 0.0083 | entrenando  148.1 | evaluación  153.4 (96.1% del óptimo) |  13.1 min
+it  40000 | partidas  335030 | eps 0.02 | pérdida 0.0085 | entrenando  148.3 | evaluación  154.6 (96.9% del óptimo) |  13.9 min
+it  42000 | partidas  351346 | eps 0.02 | pérdida 0.0064 | entrenando  148.5 | evaluación  150.4 (94.2% del óptimo) |  14.6 min
+it  44000 | partidas  367687 | eps 0.02 | pérdida 0.0092 | entrenando  149.5 | evaluación  153.3 (96.1% del óptimo) |  15.4 min
+it  46000 | partidas  384001 | eps 0.02 | pérdida 0.0119 | entrenando  149.5 | evaluación  153.6 (96.2% del óptimo) |  16.2 min
+it  48000 | partidas  400298 | eps 0.02 | pérdida 0.0047 | entrenando  149.9 | evaluación  153.7 (96.3% del óptimo) |  16.9 min
+it  50000 | partidas  416630 | eps 0.02 | pérdida 0.0083 | entrenando  150.1 | evaluación  153.6 (96.3% del óptimo) |  17.7 min
+it  52000 | partidas  432960 | eps 0.02 | pérdida 0.0066 | entrenando  150.4 | evaluación  155.6 (97.5% del óptimo) |  18.5 min
+it  54000 | partidas  449291 | eps 0.02 | pérdida 0.0113 | entrenando  151.5 | evaluación  155.4 (97.3% del óptimo) |  19.3 min
+it  56000 | partidas  465613 | eps 0.02 | pérdida 0.0041 | entrenando  151.8 | evaluación  155.6 (97.5% del óptimo) |  20.1 min
+it  58000 | partidas  481933 | eps 0.02 | pérdida 0.0129 | entrenando  152.3 | evaluación  155.1 (97.2% del óptimo) |  20.9 min
+it  60000 | partidas  498263 | eps 0.02 | pérdida 0.0054 | entrenando  152.8 | evaluación  156.0 (97.7% del óptimo) |  21.7 min
+
+Red guardada en /home/claude/generala-ia/resultados/dqn_pesos.npz (mejor evaluación 156.0); curva en /home/claude/generala-ia/resultados/dia3_curva.csv
